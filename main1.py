@@ -1,35 +1,37 @@
-# main.py
+# main1.py (Updated)
+import weather_fetcher # Hamari weather script ko import kiya
 
 def main(params):
     """
-    Yeh function mitti ki nami ka hisaab lagata hai.
-    Water Balance Equation: Aaj ki Nami = (Kal ki Nami + Aaj ki Baarish) - (Fasal dwara Paani ka Upyog)
+    Yeh function LIVE weather data ke saath mitti ki nami ka hisaab lagata hai.
     """
+    print("Fetching live weather data...")
+    # Step 1: Live baarish ka data Weather Fetcher se praapt karein
+    aaj_ki_baarish = weather_fetcher.get_todays_rainfall()
 
-    # Default values set kar rahe hain. Aage yeh values live data se aayengi.
+    # Step 2: Baaki values set karein
     kal_ki_nami = params.get('kal_ki_nami', 60)
-    aaj_ki_baarish = params.get('aaj_ki_baarish', 0)
     fasal_paani_usage = params.get('fasal_paani_usage', 10)
 
-    # Equation ka istemaal karke aaj ki nami calculate karein.
+    # Step 3: Water Balance Equation ka istemaal karein
     aaj_ki_nami = (kal_ki_nami + aaj_ki_baarish) - (fasal_paani_usage)
 
-    # Nami ke aadhaar par salah dein.
+    # Step 4: Nami ke aadhaar par salah dein
     if aaj_ki_nami < 40:
-        salah = "Haan, pump chalaane ki zaroorat hai. Mitti mein nami 40% se kam ho gayi hai."
+        salah = f"Haan, pump chalaane ki zaroorat hai. Mitti mein nami ab {aaj_ki_nami:.2f}% hai."
     else:
-        salah = "Nahi, abhi pump chalaane ki zaroorat nahi hai. Mitti mein paryaapt nami hai."
+        salah = f"Nahi, abhi pump chalaane ki zaroorat nahi hai. Mitti mein paryaapt nami ({aaj_ki_nami:.2f}%) hai."
 
-    # Result ko ek structured format (dictionary) mein return karein.
+    # Result return karein
     return {
-        'final_nami': aaj_ki_nami,
-        'salah': salah
+        'final_nami': round(aaj_ki_nami, 2),
+        'salah': salah,
+        'fetched_rainfall_mm': aaj_ki_baarish
     }
 
-# Yeh code local testing ke liye hai.
+# Local testing ke liye
 if __name__ == '__main__':
-    print("Local testing shuru...")
-    # Ek dummy situation: maan lijiye aaj 5mm baarish hui.
-    dummy_params = {'aaj_ki_baarish': 5} 
-    result = main(dummy_params)
+    print("--- Starting Full System Test ---")
+    result = main({})
+    print("\n--- Final Result ---")
     print(result)
